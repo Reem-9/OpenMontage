@@ -5,6 +5,7 @@ import {AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, useCurrentFram
 import {PovSzene} from './bausteine/PovSzene';
 import {PulsMeter} from './bausteine/PulsMeter';
 import {Schlusskarte} from './bausteine/Schlusskarte';
+import {TempoLinien} from './bausteine/TempoLinien';
 import {Titelkarte} from './bausteine/Titelkarte';
 import {UntertitelSpur} from './bausteine/UntertitelSpur';
 import {SCHRIFT, sound, umriss} from './schrift';
@@ -23,7 +24,13 @@ export const berechneHerbertLaenge: CalculateMetadataFunction<HerbertVideoProps>
 /** Puls-Meter und roter Rand: liest den Puls zum aktuellen Frame */
 const PulsEbene: React.FC<{g: Geschichte; schlaege: number[]}> = ({g, schlaege}) => {
   const frame = useCurrentFrame();
-  return <PulsMeter puls={pulsBei(g, frame / FPS)} schlaege={schlaege} />;
+  const puls = pulsBei(g, frame / FPS);
+  return (
+    <>
+      <TempoLinien puls={puls} />
+      <PulsMeter puls={puls} schlaege={schlaege} />
+    </>
+  );
 };
 
 /** Eine Szene mit dem aktuellen Puls (fuer das Wackeln) */

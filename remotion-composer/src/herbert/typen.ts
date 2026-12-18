@@ -26,6 +26,10 @@ export type Szene = {
   uebergang?: Uebergang;
   /** Wo Herbert in diesem Bild haengt (Pixel im 1080x1920-Bild). Standard: am Rueckspiegel. */
   herbert?: {x: number; y: number; groesse?: number};
+  /** Kamera faehrt auf diesen Bildpunkt zu (Pixel im 1080x1920-Bild), zoom z. B. 1.6 */
+  fokus?: {x: number; y: number; zoom?: number};
+  /** Heftiger Ruck mit Blitz am Anfang der Szene (Schreckmoment) */
+  stoss?: boolean;
 };
 
 export type Sprecher = {name: string; farbe: string};
