@@ -15,6 +15,8 @@ import { HeroTitle } from "./components/HeroTitle";
 import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
 import { CollageBurst, CollageBurstProps } from "./CollageBurst";
+import { HerbertVideo, berechneHerbertLaenge } from "./herbert/HerbertVideo";
+import { GESCHICHTE } from "./herbert/geschichte";
 import { LyricOverlay, LyricOverlayProps, calculateLyricOverlayMetadata } from "./LyricOverlay";
 
 // ---------------------------------------------------------------------------
@@ -331,6 +333,17 @@ export const Root: React.FC = () => {
           fadeOutSeconds: 1.5,
           overlay: true,
         } as EndTagProps}
+      />
+      {/* Herbert-Stil: Hochformat 9:16 fuer TikTok/Shorts. Laenge kommt aus der Geschichte. */}
+      <Composition
+        id="HerbertVideo"
+        component={HerbertVideo}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ geschichte: GESCHICHTE }}
+        calculateMetadata={berechneHerbertLaenge}
       />
     </>
   );
