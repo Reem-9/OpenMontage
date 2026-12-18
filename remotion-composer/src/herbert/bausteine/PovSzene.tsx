@@ -26,7 +26,9 @@ export const PovSzene: React.FC<Props> = ({szene, laenge, naechsterUebergang, pu
   const k = Math.min(1, Math.max(0, frame / laenge));
   const weich = Easing.inOut(Easing.cubic)(k);
 
-  let scale = 1.14;
+  // Nur so weit vergroessern, wie die Bewegung Rand braucht (sonst wird zu viel abgeschnitten)
+  const schwenk = szene.kamera === 'schwenk-links' || szene.kamera === 'schwenk-rechts';
+  let scale = schwenk ? 1.08 + 0.15 * st : 1.06;
   let tx = 0;
   let ty = 0;
   let rot = 0;
@@ -54,7 +56,7 @@ export const PovSzene: React.FC<Props> = ({szene, laenge, naechsterUebergang, pu
 
   // Wackeln: bei 'wackeln' immer, sonst leicht ab hohem Puls
   const pulsFaktor = Math.max(0, (puls - 90) / 70);
-  const wackel = szene.kamera === 'wackeln' ? st * (5 + 14 * pulsFaktor) : szene.kamera === 'ruhig' ? 0 : 3 * pulsFaktor * st;
+  const wackel = szene.kamera === 'wackeln' ? st * (4 + 8 * pulsFaktor) : szene.kamera === 'ruhig' ? 0 : 3 * pulsFaktor * st;
   if (wackel > 0) {
     tx += wackel * rauschen(t * 9, 1);
     ty += wackel * rauschen(t * 11, 2);
@@ -68,19 +70,20 @@ export const PovSzene: React.FC<Props> = ({szene, laenge, naechsterUebergang, pu
   if (ein !== 0 && frame < KOPFDREH_FRAMES) {
     const p = Easing.out(Easing.cubic)(frame / KOPFDREH_FRAMES);
     tx += ein * BREITE * 0.75 * (1 - p);
-    blur = 28 * (1 - p);
+    blur = 12 * (1 - p);
     drehY = -ein * 18 * (1 - p);
   }
   const aus = richtung(naechsterUebergang);
   if (aus !== 0 && frame >= laenge) {
     const p = Easing.in(Easing.cubic)(Math.min(1, (frame - laenge) / KOPFDREH_FRAMES));
     tx -= aus * BREITE * 0.75 * p;
-    blur = 28 * p;
+    blur = 12 * p;
     drehY = aus * 18 * p;
   }
 
-  const h = szene.herbert ?? {x: 540, y: 380};
-  const opacity = aus !== 0 && frame >= laenge ? interpolate(frame - laenge, [KOPFDREH_FRAMES - 3, KOPFDREH_FRAMES], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+  // Standard: am Rueckspiegel der Frontscheibe
+  const h = szene.herbert ?? {x: 640, y: 320};
+  const opacity = aus !== 0 && frame >= laenge ? interpolate(frame - laenge, [KOPFDREH_FRAMES - 6, KOPFDREH_FRAMES], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
 
   return (
     <AbsoluteFill style={{overflow: 'hidden', perspective: 1400, opacity}}>

@@ -52,8 +52,9 @@ export const PulsMeter: React.FC<Props> = ({puls, schlaege}) => {
       {rand > 0 && (
         <AbsoluteFill
           style={{
-            boxShadow: `inset 0 0 ${120 + 80 * schlag}px ${30 + 40 * rand}px rgba(255, 30, 30, ${0.35 + 0.4 * rand * (0.6 + 0.4 * schlag)})`,
-            border: `${Math.round(6 + 10 * rand)}px solid rgba(255, 40, 40, ${0.5 + 0.5 * rand * (0.5 + 0.5 * schlag)})`,
+            // schmaler roter Rand, der mit dem Herzschlag aufleuchtet; das Bild bleibt frei
+            boxShadow: `inset 0 0 ${50 + 30 * schlag}px ${6 + 10 * rand}px rgba(255, 30, 30, ${0.25 + 0.45 * rand * schlag})`,
+            border: `${Math.round(4 + 6 * rand)}px solid rgba(255, 40, 40, ${0.45 + 0.5 * rand * (0.4 + 0.6 * schlag)})`,
           }}
         />
       )}

@@ -27,10 +27,10 @@ export const GESCHICHTE: Geschichte = {
   szenen: [
     {bild: 'szene-fahrer.png', dauer: 4, kamera: 'zoom', staerke: 1},
     {bild: 'szene-bus-hinten.png', dauer: 3.5, kamera: 'wackeln', uebergang: 'kopfdreh-rechts',
-      herbert: {x: 540, y: 270}},
+      herbert: {x: 300, y: 40}},
     {bild: 'szene-lkw.png', dauer: 3.5, kamera: 'schwenk-rechts', uebergang: 'kopfdreh-links', staerke: 1.2},
     {bild: 'szene-bus-hinten.png', dauer: 3, kamera: 'wackeln', staerke: 2, uebergang: 'kopfdreh-rechts',
-      herbert: {x: 540, y: 270}},
+      herbert: {x: 300, y: 40}},
     {bild: 'szene-lkw.png', dauer: 2.5, kamera: 'zoom', staerke: 2.5, uebergang: 'kopfdreh-links'},
   ],
 
