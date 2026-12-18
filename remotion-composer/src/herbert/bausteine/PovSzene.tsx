@@ -1,8 +1,8 @@
 // Eine Szene aus Ich-Sicht: Standbild + Kamerabewegung (Wackeln, Zoom, Schwenk)
 // + Kopfdreh-Uebergang. Herbert haengt in jeder Szene im Bild.
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, useCurrentFrame} from 'remotion';
-import {bild} from '../schrift';
+import {AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, useCurrentFrame} from 'remotion';
+import {bild, clip} from '../schrift';
 import type {Szene, Uebergang} from '../typen';
 import {BREITE, FPS, HOEHE, KOPFDREH_FRAMES, rauschen} from '../zeit';
 import {Herbert} from './Herbert';
@@ -118,8 +118,19 @@ export const PovSzene: React.FC<Props> = ({szene, laenge, naechsterUebergang, pu
           filter: blur > 0.5 ? `blur(${blur}px)` : undefined,
         }}
       >
-        <Img src={bild(szene.bild)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-        <Herbert x={h.x} y={h.y} groesse={h.groesse ?? 1} unruhe={Math.min(1, pulsFaktor)} />
+        {szene.video ? (
+          <OffthreadVideo
+            src={clip(szene.video)}
+            startFrom={Math.round((szene.videoStart ?? 0) * FPS)}
+            muted
+            style={{width: '100%', height: '100%', objectFit: 'cover'}}
+          />
+        ) : (
+          <Img src={bild(szene.bild)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        )}
+        {szene.herbertEinblenden !== false && (
+          <Herbert x={h.x} y={h.y} groesse={h.groesse ?? 1} unruhe={Math.min(1, pulsFaktor)} />
+        )}
       </AbsoluteFill>
       {blitz > 0 && <AbsoluteFill style={{background: '#fff', opacity: blitz}} />}
     </AbsoluteFill>

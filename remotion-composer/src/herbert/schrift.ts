@@ -9,6 +9,7 @@ export const SCHRIFT = 'Montserrat, Arial Black, sans-serif';
 
 // Bilder und Sounds liegen in public/herbert/
 export const bild = (name: string) => staticFile(`herbert/bilder/${name}`);
+export const clip = (name: string) => staticFile(`herbert/clips/${name}`);
 export const sound = (name: string) => staticFile(`herbert/sounds/${name}`);
 
 /** Dicker dunkler Rand um Text (Cartoon-Look) */

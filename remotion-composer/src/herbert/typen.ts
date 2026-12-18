@@ -16,8 +16,14 @@ export type Uebergang =
   | 'kopfdreh-rechts';
 
 export type Szene = {
-  /** Dateiname in public/herbert/bilder/ */
+  /** Dateiname in public/herbert/bilder/ (Standbild; bei einem Clip als Ersatz/Schlusskarten-Hintergrund) */
   bild: string;
+  /** Optional: bewegter Clip (z. B. von Kling), Dateiname in public/herbert/clips/. Ersetzt das Standbild. */
+  video?: string;
+  /** Ab welcher Sekunde im Clip die Szene beginnt (Standard 0) */
+  videoStart?: number;
+  /** false = Herbert nicht einblenden (wenn er schon im Bild/Clip ist). Standard: true */
+  herbertEinblenden?: boolean;
   /** Laenge in Sekunden */
   dauer: number;
   kamera: Kamera;
