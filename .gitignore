@@ -89,6 +89,9 @@ remotion-composer/public/*
 !remotion-composer/public/demo-props/
 # Herbert vertical template: placeholder images and self-made sounds
 !remotion-composer/public/herbert/
+# Own story images and clips stay private (this fork is public)
+remotion-composer/public/herbert/clips/
+remotion-composer/public/herbert/bilder/bremsen-*
 # Ignore test/scratch compositions in demo-props (keep only curated demos)
 remotion-composer/public/demo-props/test-*
 remotion-composer/public/demo-props/talking-head-*
