@@ -3,6 +3,8 @@ import { cancelRender, continueRender, delayRender } from "remotion";
 import playfairItalicUrl from "../fonts/PlayfairDisplay-Italic-latin.woff2";
 import playfairUrl from "../fonts/PlayfairDisplay-latin.woff2";
 import spaceGroteskUrl from "../fonts/SpaceGrotesk-latin.woff2";
+import montserrat800Url from "../fonts/Montserrat-800-latin.woff2";
+import montserrat900Url from "../fonts/Montserrat-900-latin.woff2";
 
 /**
  * Fonts bundled with the compositions instead of fetched from Google Fonts at
@@ -53,3 +55,10 @@ export const loadSpaceGrotesk = (weights: string[]) => ({ fontFamily: register("
 export const loadPlayfair = (style: "normal" | "italic", weights: string[]) => ({
   fontFamily: register("Playfair Display", style === "italic" ? playfairItalicUrl : playfairUrl, style, weights),
 });
+
+// Montserrat (SIL OFL 1.1, licence in ../fonts/Montserrat-OFL.txt) ships as one
+// static file per weight, so each weight registers its own file.
+export const loadMontserrat = () => {
+  register("Montserrat", montserrat800Url, "normal", ["800"]);
+  return { fontFamily: register("Montserrat", montserrat900Url, "normal", ["900"]) };
+};
